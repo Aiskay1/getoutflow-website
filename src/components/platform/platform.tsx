@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Eyebrow } from "../ui";
 import { StageFind } from "./stage-find";
 import { StageGrow } from "./stage-grow";
@@ -18,6 +18,15 @@ const stages = [
 
 export function Platform() {
   const [active, setActive] = useState(stages[0].id);
+  const bar = useRef<HTMLUListElement>(null);
+
+  // Phones: keep the active pill in view inside the sticky bar (scrolls the bar only, never the page).
+  useEffect(() => {
+    const ul = bar.current;
+    const pill = ul?.querySelector<HTMLElement>(`[data-stage-pill="${active}"]`);
+    if (!ul || !pill) return;
+    ul.scrollTo({ left: pill.offsetLeft - (ul.clientWidth - pill.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
 
   useEffect(() => {
     const els = stages.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
@@ -65,6 +74,31 @@ export function Platform() {
           </ul>
         </nav>
         <div className="min-w-0">
+          {/* Phones and tablets: the stage list becomes a sticky bar under the header */}
+          <nav
+            aria-label="Platform stages"
+            className="sticky top-[65px] z-30 border-b border-line-strong bg-page/90 backdrop-blur-md sm:top-[72px] lg:hidden"
+          >
+            <ul ref={bar} className="flex gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6">
+              {stages.map((s) => {
+                const on = s.id === active;
+                return (
+                  <li key={s.id} className="shrink-0">
+                    <a
+                      href={`#${s.id}`}
+                      data-stage-pill={s.id}
+                      aria-current={on ? "true" : undefined}
+                      className={`block rounded-full px-3.5 py-2 text-[14px] leading-5 whitespace-nowrap transition-colors ${
+                        on ? "bg-btn-secondary text-fg" : "text-fg-3"
+                      }`}
+                    >
+                      {s.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
           <StageKnow />
           <StageFind />
           <StageReach />

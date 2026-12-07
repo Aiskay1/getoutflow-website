@@ -19,7 +19,7 @@ export function Stage({
   last?: boolean;
 }) {
   return (
-    <article id={id} data-stage className={`scroll-mt-[96px] ${last ? "" : "border-b border-line-strong"}`}>
+    <article id={id} data-stage className={`scroll-mt-[125px] sm:scroll-mt-[132px] lg:scroll-mt-[96px] ${last ? "" : "border-b border-line-strong"}`}>
       <div className="p-6 md:p-10">
         <p className="max-w-[620px] text-[20px] leading-7 font-medium tracking-[-0.01em]">
           {lead} {rest}
