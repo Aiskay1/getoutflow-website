@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* GetOutflow website tokens — mirror the Figma variables (file YVgLx0beBbyCIVnRXjqrjx). */
+@theme {
+  --color-page: #030303;
+  --color-surface: #080707;
+  --color-surface-inner: #0c0b0b;
+  --color-raised: #131211;
+  --color-btn-secondary: #1e1c1c;
+  --color-btn-secondary-hover: #2a2726;
+  --color-brand: #d93a16;
+  --color-brand-hover: #c2330f;
+  --color-brand-tint: rgb(255 90 54 / 0.16);
+  --color-brand-deep: #2a0f07;
+
+  --color-fg: #ffffff;
+  --color-fg-2: #a8a29f;
+  --color-fg-3: #7d7774;
+  --color-fg-disabled: #4a4644;
+  --color-fg-brand: #ff5a36;
+
+  --color-line-subtle: #111010;
+  --color-line: #161414;
+  --color-line-strong: #242120;
+  --color-line-brand: rgb(255 199 170 / 0.08);
+  --color-focus: #ff7050;
+
+  --color-done: #00c875;
+  --color-working: #fdab3d;
+  --color-stuck: #df2f4a;
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+}
+
+html {
+  background: var(--color-page);
+  color: var(--color-fg);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
