@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 /* Button — Figma "Button" (3:90). Pill, uppercase 12px SemiBold label.
-   Primary = white on #D93A16, Secondary = dark pill, Ghost = text-only. Md 36px, Lg 44px. */
+   Primary = white on #7C4DFF, Secondary = dark pill, Ghost = text-only. Md 36px, Lg 44px. */
 type ButtonProps = {
   variant?: "primary" | "secondary" | "ghost";
   size?: "md" | "lg";

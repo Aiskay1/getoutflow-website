@@ -89,7 +89,7 @@ export function PixelField({ avoid = [], edge = 0.5, gain = 0.8, top = 1, classN
           const th = (BAYER[y & 3][x & 3] + 0.5) / 16;
           if (v > th) {
             const hi = v - th > 0.4;
-            ctx!.fillStyle = hi && (x * 31 + y * 17) % 29 === 0 ? "#FF5A36" : hi ? "#3A3532" : "#221F1E";
+            ctx!.fillStyle = hi && (x * 31 + y * 17) % 29 === 0 ? "#A98BFF" : hi ? "#3A3532" : "#221F1E";
             ctx!.fillRect(x, y, 1, 1);
           }
         }

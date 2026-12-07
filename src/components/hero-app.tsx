@@ -205,9 +205,9 @@ function CommunityRow({ c, selected, onClick }: { c: Community; selected: boolea
       }`}
     >
       <span className="flex-1 truncate text-[16px] leading-[22px] font-semibold tracking-[-0.005em]">{c.name}</span>
-      <span className="hidden w-[90px] text-[14px] leading-5 text-fg-2 sm:block">{c.platform}</span>
-      <span className="hidden w-[70px] text-[14px] leading-5 text-fg-2 sm:block">{c.size}</span>
-      <span className="hidden w-[100px] items-center md:flex gap-1.5 text-[14px] leading-5 text-fg-2">
+      <span className="w-[90px] text-[14px] leading-5 text-fg-2">{c.platform}</span>
+      <span className="w-[70px] text-[14px] leading-5 text-fg-2">{c.size}</span>
+      <span className="flex w-[100px] items-center gap-1.5 text-[14px] leading-5 text-fg-2">
         <span className={`size-1.5 rounded-full ${activityDot[c.activity]}`} />
         {c.activity}
       </span>
@@ -240,13 +240,13 @@ function Communities({ selected, onSelect }: { selected: string; onSelect: (n: s
   return (
     <>
       <Title title="Communities" sub="Ranked by fit for Final-year nursing students" />
-      <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:flex">
+      <div className="flex gap-3">
         <Stat k="Top matches" v="12" />
         <Stat k="Combined reach" v="1.2M" />
         <Stat k="Gatekeepers found" v="34" />
         <Stat k="Best platform" v="TikTok" />
       </div>
-      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0" role="group" aria-label="Filter by platform">
+      <div className="flex gap-1.5" role="group" aria-label="Filter by platform">
         {platforms.map((p) => (
           <button
             key={p}
@@ -264,7 +264,7 @@ function Communities({ selected, onSelect }: { selected: string; onSelect: (n: s
         ))}
       </div>
       <div className="flex flex-col">
-        <Head cols={[["Community", "flex-1"], ["Platform", "hidden sm:block w-[90px]"], ["Size", "hidden sm:block w-[70px]"], ["Activity", "hidden md:block w-[100px]"], ["Fit", "w-[50px]"]]} />
+        <Head cols={[["Community", "flex-1"], ["Platform", "w-[90px]"], ["Size", "w-[70px]"], ["Activity", "w-[100px]"], ["Fit", "w-[50px]"]]} />
         {top.length > 0 && <GroupLabel>Top matches · 80+</GroupLabel>}
         {top.map((c) => (
           <CommunityRow key={c.name} c={c} selected={selected === c.name} onClick={() => onSelect(c.name)} />
@@ -297,7 +297,7 @@ function Drawer({ c, status, pitch }: { c: Community; status: Record<string, Sta
   const sent = lead && status[lead.name] !== "New";
   const text = pitchFor(c);
   return (
-    <div className="flex w-full shrink-0 flex-col gap-[18px] border-t border-line bg-surface-inner px-4 pt-5 pb-6 sm:px-5 lg:w-[330px] lg:overflow-y-auto lg:border-t-0 lg:border-l lg:pt-[22px]">
+    <div className="flex w-[330px] shrink-0 flex-col gap-[18px] overflow-y-auto border-l border-line bg-surface-inner px-5 pt-[22px] pb-6">
       <div className="flex flex-col gap-1">
         <p className="text-[20px] leading-7 font-medium tracking-[-0.01em]">{c.name}</p>
         <p className="text-[12px] leading-4 text-fg-3">
@@ -393,27 +393,25 @@ export function HeroApp() {
     <div
       role="region"
       aria-label="Try the GetOutflow app with sample data"
-      className="w-full rounded-[20px] border border-line-brand bg-[rgb(12_11_11/0.55)] p-1.5 backdrop-blur-md md:rounded-[28px] md:p-2.5"
+      className="w-[1222px] shrink-0 rounded-[28px] border border-line-brand bg-[rgb(12_11_11/0.55)] p-2.5 backdrop-blur-md"
     >
-      <div className="flex flex-col overflow-hidden rounded-[15px] border border-line-subtle bg-surface lg:h-[660px] lg:flex-row lg:rounded-[19px]">
+      <div className="flex h-[660px] overflow-hidden rounded-[19px] border border-line-subtle bg-surface">
         {/* Sidebar (static) */}
-        <div aria-hidden className="flex shrink-0 flex-col gap-1 border-b border-line-subtle px-3 pt-3 pb-2 lg:w-[220px] lg:border-r lg:border-b-0 lg:px-4 lg:pt-5 lg:pb-0">
-          <span className="hidden lg:block">
-            <Logo size={23.8} />
-          </span>
+        <div aria-hidden className="flex w-[220px] shrink-0 flex-col gap-1 border-r border-line-subtle px-4 pt-5">
+          <Logo size={23.8} />
           <div className="flex w-full items-center gap-2 rounded-[10px] border border-line bg-surface-inner px-2.5 py-2">
             <span className="grid size-[22px] place-items-center rounded-[6px] bg-brand-tint text-[12px] leading-4 text-fg-brand">N</span>
             <span className="text-[16px] leading-[22px] font-semibold tracking-[-0.005em]">NursesFlow</span>
           </div>
-          <div className="hidden h-4 lg:block" />
-          <div className="-mx-3 flex gap-1 overflow-x-auto px-3 pt-1 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pt-0">
+          <div className="h-4" />
+          <div className="flex flex-col gap-1">
             {nav.map((g) => (
-              <div key={g.group} className="contents lg:flex lg:flex-col lg:gap-1">
-                <p className="hidden pt-3 pb-1 pl-2.5 text-[12px] leading-[18px] font-medium tracking-[0.08em] text-fg-3 lg:block">{g.group}</p>
+              <div key={g.group} className="flex flex-col gap-1">
+                <p className="pt-3 pb-1 pl-2.5 text-[12px] leading-[18px] font-medium tracking-[0.08em] text-fg-3">{g.group}</p>
                 {g.items.map((label) => (
                   <span
                     key={label}
-                    className={`flex shrink-0 items-center gap-2 rounded-[8px] px-2.5 py-2 text-[14px] leading-5 whitespace-nowrap lg:w-full ${
+                    className={`flex w-full items-center gap-2 rounded-[8px] px-2.5 py-2 text-[14px] leading-5 ${
                       label === "Communities" ? "bg-btn-secondary text-fg" : "text-fg-2"
                     }`}
                   >
@@ -429,7 +427,7 @@ export function HeroApp() {
         </div>
 
         {/* Main: Communities */}
-        <div className="flex min-w-0 flex-1 flex-col gap-5 px-4 pt-5 pb-6 sm:px-7 lg:overflow-y-auto lg:pt-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-5 overflow-y-auto px-7 pt-6 pb-6">
           <Communities selected={selected} onSelect={setSelected} />
         </div>
 

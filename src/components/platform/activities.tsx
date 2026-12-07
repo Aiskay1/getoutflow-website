@@ -106,7 +106,7 @@ export function KnowRename() {
       >
         <span className="text-[12px] leading-4 text-fg-3">Persona name</span>
         <span className="flex h-6 items-center text-[16px] leading-6 tracking-[-0.005em]">
-          <span className={selected ? "rounded-[3px] bg-[rgb(255_90_54/0.35)]" : ""}>{text}</span>
+          <span className={selected ? "rounded-[3px] bg-[rgb(150_115_255/0.35)]" : ""}>{text}</span>
           {focused && !selected && <Caret />}
         </span>
       </div>
@@ -254,7 +254,7 @@ export function ReachBoard({ columns }: { columns: { label: string; dot: string;
                 key={name}
                 data-cursor={name}
                 className={`app-fade flex flex-col rounded-[8px] p-3 transition-colors duration-500 ${c.clicks ? "gap-2" : "gap-0.5"} ${
-                  fresh(name) ? "bg-[rgb(255_90_54/0.12)] ring-1 ring-[rgb(255_90_54/0.35)]" : "bg-raised"
+                  fresh(name) ? "bg-[rgb(150_115_255/0.12)] ring-1 ring-[rgb(150_115_255/0.35)]" : "bg-raised"
                 }`}
               >
                 <p className="text-[16px] leading-[22px] font-semibold tracking-[-0.005em]">{c.name}</p>

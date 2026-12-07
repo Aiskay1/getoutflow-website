@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FitBox } from "./fit-box";
 import { Eyebrow, SectionHeading } from "./ui";
 
 /* How it works — Figma "How it works" (16:553): three joined Feature card cells, each with a 220px media mock. */
@@ -171,12 +172,14 @@ export function HowItWorks() {
         italic="to your first partner."
         body="Understand, find, reach. At every step you can see what to do next."
       />
-      <ol className="grid w-full max-w-[1220px] border-y border-line-strong md:grid-cols-3">
+      <ol className="grid w-full max-w-[1220px] grid-cols-[minmax(0,1fr)] border-y border-line-strong lg:grid-cols-3">
         {steps.map((s) => (
-          <li key={s.eyebrow} className="flex flex-col border border-line-strong px-4 pt-4 pb-8">
-            <div aria-hidden className="h-[220px] overflow-hidden rounded-[14px] border-[0.5px] border-line bg-surface-inner">
-              {s.media}
-            </div>
+          <li key={s.eyebrow} className="flex min-w-0 flex-col border border-line-strong px-4 pt-4 pb-8">
+            <FitBox width={374} height={220} className="rounded-[14px] border-[0.5px] border-line bg-surface-inner">
+              <div aria-hidden className="h-full">
+                {s.media}
+              </div>
+            </FitBox>
             <div className="flex flex-col gap-3 px-4 pt-6">
               <Eyebrow>{s.eyebrow}</Eyebrow>
               <h3 className="text-[20px] leading-7 font-medium tracking-[-0.01em]">{s.title}</h3>
