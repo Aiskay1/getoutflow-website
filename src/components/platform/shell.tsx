@@ -22,7 +22,7 @@ export function Stage({
     <article id={id} data-stage className={`scroll-mt-[96px] ${last ? "" : "border-b border-line-strong"}`}>
       <div className="p-6 md:p-10">
         <p className="max-w-[620px] text-[20px] leading-7 font-medium tracking-[-0.01em]">
-          {lead} <span className="text-fg-3">{rest}</span>
+          {lead} {rest}
         </p>
       </div>
       <div className="overflow-x-auto border-t border-line-strong bg-surface p-4 sm:p-6 md:p-12">{window}</div>
@@ -54,7 +54,7 @@ export function Window({ title, chip, children, minWidth = 0 }: { title: string;
 export function DetailTitle({ lead, rest }: { lead: string; rest: string }) {
   return (
     <p className="text-[16px] leading-6 tracking-[-0.005em]">
-      {lead} <span className="text-fg-3">{rest}</span>
+      {lead} {rest}
     </p>
   );
 }

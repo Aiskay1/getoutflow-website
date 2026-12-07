@@ -38,7 +38,7 @@ export function Platform() {
         <Eyebrow pill>Platform</Eyebrow>
         <h2 id="platform-title" className="max-w-[780px] font-serif text-[32px] leading-[36px] tracking-[-0.015em] md:text-[40px] md:leading-[44px]">
           Your growth team, in one workspace.{" "}
-          <em className="text-fg-3">It learns who buys, finds where they gather and drafts the pitch. You just send it.</em>
+          <em>It learns who buys, finds where they gather and drafts the pitch. You just send it.</em>
         </h2>
       </div>
 
