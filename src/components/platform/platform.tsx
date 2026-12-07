@@ -1,0 +1,76 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Eyebrow } from "../ui";
+import { StageFind } from "./stage-find";
+import { StageGrow } from "./stage-grow";
+import { StageKnow } from "./stage-know";
+import { StageReach } from "./stage-reach";
+
+/* Platform — Figma "Platform" (32:654), after attio.com's Platform block.
+   Left stage nav is sticky and highlights the stage in view. */
+const stages = [
+  { id: "stage-know", label: "Know your customers" },
+  { id: "stage-find", label: "Find communities" },
+  { id: "stage-reach", label: "Reach gatekeepers" },
+  { id: "stage-grow", label: "Grow with partners" },
+];
+
+export function Platform() {
+  const [active, setActive] = useState(stages[0].id);
+
+  useEffect(() => {
+    const els = stages.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section aria-labelledby="platform-title" className="flex flex-col items-center gap-20 border-t border-line-strong pt-[120px] pb-[120px]">
+      <div className="flex w-full max-w-[1220px] flex-col items-start gap-5 px-6 lg:pl-10">
+        <Eyebrow pill>Platform</Eyebrow>
+        <h2 id="platform-title" className="max-w-[780px] font-serif text-[32px] leading-[36px] tracking-[-0.015em] md:text-[40px] md:leading-[44px]">
+          Your growth team, in one workspace.{" "}
+          <em className="text-fg-3">It learns who buys, finds where they gather and drafts the pitch. You just send it.</em>
+        </h2>
+      </div>
+
+      <div className="grid w-full max-w-[1220px] border-t border-line-strong lg:grid-cols-[280px_1fr]">
+        <nav aria-label="Platform stages" className="hidden border-r border-line-strong lg:block">
+          <ul className="sticky top-[72px] flex flex-col gap-1 py-10 pr-8 pl-10">
+            {stages.map((s) => {
+              const on = s.id === active;
+              return (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    aria-current={on ? "true" : undefined}
+                    className={`flex items-center gap-3.5 py-2 text-[16px] leading-6 tracking-[-0.005em] transition-colors ${
+                      on ? "text-fg" : "text-fg-3 hover:text-fg-2"
+                    }`}
+                  >
+                    <span className={`h-[18px] w-0.5 bg-fg-brand transition-opacity ${on ? "opacity-100" : "opacity-0"}`} />
+                    {s.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <div className="min-w-0">
+          <StageKnow />
+          <StageFind />
+          <StageReach />
+          <StageGrow />
+        </div>
+      </div>
+    </section>
+  );
+}

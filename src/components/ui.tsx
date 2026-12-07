@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 /* Button — Figma "Button" (3:90). Pill, uppercase 12px SemiBold label.
    Primary = white on #D93A16, Secondary = dark pill, Ghost = text-only. Md 36px, Lg 44px. */
@@ -33,7 +33,7 @@ export function Button({ variant = "primary", size = "md", arrow, href, children
   );
 }
 
-/* Eyebrow — Figma "Eyebrow" (3:97). Orange uppercase label; pill style for the hero. */
+/* Eyebrow — Figma "Eyebrow" (3:97). Orange uppercase label; the pill style (with dot) is for the hero. */
 export function Eyebrow({ children, pill, className = "" }: { children: ReactNode; pill?: boolean; className?: string }) {
   return (
     <div
@@ -41,7 +41,7 @@ export function Eyebrow({ children, pill, className = "" }: { children: ReactNod
         pill ? "rounded-full border border-line-brand bg-surface-inner px-3 py-1.5" : ""
       } ${className}`}
     >
-      <span aria-hidden className="size-1.5 rounded-[1px] bg-fg-brand" />
+      {pill && <span aria-hidden className="size-1.5 rounded-[1px] bg-fg-brand" />}
       {children}
     </div>
   );
@@ -65,17 +65,39 @@ export function Logo({ size = 28, className = "" }: { size?: number; className?:
   );
 }
 
-/* Section heading pair used across the page: white first line, muted serif italic second line. */
-export function SerifTitle({ lines, className = "", ...rest }: { lines: [string, string?] } & ComponentProps<"h2">) {
+/* Section heading — Figma "Section heading" (4:129). Eyebrow, then a serif title in two lines:
+   upright, then italic (Display/L 56/58). Optional body. Max width 720. */
+export function SectionHeading({
+  eyebrow,
+  title,
+  italic,
+  body,
+  align = "center",
+  className = "",
+  id,
+}: {
+  eyebrow?: string;
+  title: string;
+  italic?: string;
+  body?: string;
+  align?: "center" | "left";
+  className?: string;
+  id?: string;
+}) {
+  const center = align === "center";
   return (
-    <h2 className={`font-serif text-fg ${className}`} {...rest}>
-      {lines[0]}
-      {lines[1] && (
-        <>
-          <br />
-          <em className="text-fg-3">{lines[1]}</em>
-        </>
-      )}
-    </h2>
+    <div className={`flex max-w-[720px] flex-col gap-4 ${center ? "items-center text-center" : "items-start"} ${className}`}>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h2 id={id} className="font-serif text-[40px] leading-[42px] tracking-[-0.02em] text-fg md:text-[56px] md:leading-[58px]">
+        {title}
+        {italic && (
+          <>
+            <br />
+            <em>{italic}</em>
+          </>
+        )}
+      </h2>
+      {body && <p className="text-[18px] leading-7 tracking-[-0.005em] text-fg-2">{body}</p>}
+    </div>
   );
 }
