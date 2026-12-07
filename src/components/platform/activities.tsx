@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
-import { Caret, Cursor, clamp, ease, typed, useClock, within } from "./anim";
+import { Caret, Cursor, ease, typed, useClock, within } from "./anim";
 import { Chip, MiniButton } from "./shell";
 
 /* Looping "someone is using it" scenes for every Platform mock. Each runs on its own clock
@@ -124,19 +124,12 @@ export function KnowRename() {
 
 /* ================= Find ================= */
 
-const platforms = ["TikTok", "Instagram", "Facebook", "Telegram", "Reddit", "X"];
 const head = "text-[12px] leading-[18px] font-medium tracking-[0.08em] text-fg-3 uppercase";
 
-/** Communities window: a search sweeps the platforms, rows land and their fit counts up. */
+/** Communities window: static on purpose — no search sweep, no rows popping in. */
 export function FindTable({ rows }: { rows: string[][] }) {
-  const [ref, t] = useClock(10000, 9000);
-  const searching = t < 3600;
-  const progress = clamp(t / 3600);
   return (
-    <div ref={ref} className="relative">
-      <div className="h-px bg-line-subtle">
-        <div className="h-px bg-fg-brand" style={{ width: `${progress * 100}%`, opacity: searching ? 1 : 0, transition: "opacity 400ms ease" }} />
-      </div>
+    <div>
       <div className="flex items-center border-b border-line-subtle px-4 py-2.5">
         <span className={`flex-1 md:w-[300px] md:flex-none ${head}`}>Community</span>
         <span className={`hidden w-[140px] md:block ${head}`}>Platform</span>
@@ -144,43 +137,24 @@ export function FindTable({ rows }: { rows: string[][] }) {
         <span className={`hidden w-[140px] md:block ${head}`}>Activity</span>
         <span className={`w-[52px] md:w-auto md:flex-1 ${head}`}>Fit</span>
       </div>
-      {rows.map(([n, p, m, a, f], i) => {
-        const start = 500 + i * 650;
-        const fit = Math.round(Number(f) * ease((t - start) / 900));
-        return (
-          <Appear key={n} on={t >= start} className={`flex items-center px-4 py-3 ${i < rows.length - 1 ? "border-b border-line-subtle" : ""}`}>
-            <span className="flex flex-1 flex-col md:w-[300px] md:flex-none">
-              <span className="text-[16px] leading-[22px] font-semibold tracking-[-0.005em]">{n}</span>
-              <span className="text-[12px] leading-4 text-fg-3 md:hidden">
-                {p} · {m}
-              </span>
+      {rows.map(([n, p, m, a, f], i) => (
+        <div key={n} className={`flex items-center px-4 py-3 ${i < rows.length - 1 ? "border-b border-line-subtle" : ""}`}>
+          <span className="flex flex-1 flex-col md:w-[300px] md:flex-none">
+            <span className="text-[16px] leading-[22px] font-semibold tracking-[-0.005em]">{n}</span>
+            <span className="text-[12px] leading-4 text-fg-3 md:hidden">
+              {p} · {m}
             </span>
-            <span className="hidden w-[140px] text-[14px] leading-5 text-fg-2 md:block">{p}</span>
-            <span className="hidden w-[120px] text-[14px] leading-5 text-fg-2 md:block">{m}</span>
-            <span className="hidden w-[140px] md:block">
-              <Chip>{a}</Chip>
-            </span>
-            <span className="w-[52px] md:w-auto md:flex-1">
-              <span className="inline-block min-w-[36px] rounded-[8px] bg-brand-tint px-2 py-[3px] text-center text-[16px] leading-[22px] font-semibold text-fg-brand tabular-nums">
-                {fit}
-              </span>
-            </span>
-          </Appear>
-        );
-      })}
-        <div className="flex h-10 items-center gap-2 border-t border-line-subtle px-4 text-[12px] leading-4 whitespace-nowrap text-fg-3">
-          {searching ? (
-            <>
-              <Spinner />
-              Searching {platforms[Math.floor(t / 600) % platforms.length]}
-            </>
-          ) : (
-            <>
-              <Check className="size-3.5 text-done" strokeWidth={2.5} />
-              {rows.length} ranked
-            </>
-          )}
+          </span>
+          <span className="hidden w-[140px] text-[14px] leading-5 text-fg-2 md:block">{p}</span>
+          <span className="hidden w-[120px] text-[14px] leading-5 text-fg-2 md:block">{m}</span>
+          <span className="hidden w-[140px] md:block">
+            <Chip>{a}</Chip>
+          </span>
+          <span className="w-[52px] md:w-auto md:flex-1">
+            <span className="rounded-[8px] bg-brand-tint px-2 py-[3px] text-[16px] leading-[22px] font-semibold text-fg-brand">{f}</span>
+          </span>
         </div>
+      ))}
     </div>
   );
 }
