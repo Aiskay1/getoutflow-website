@@ -28,7 +28,7 @@ const columns = [
   },
 ];
 
-const stripes = ["#cbb8ff", "#b8a1ff", "#a98bff", "#7c4dff", "#5a2fd6"];
+const stripes = ["#ff8a6b", "#ff7050", "#ff5a36", "#d93a16", "#a8290b"];
 const inner = "mx-auto w-full max-w-[1220px] border-x border-line-strong";
 
 export function Footer() {
