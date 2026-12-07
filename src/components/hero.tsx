@@ -1,5 +1,5 @@
 import { HeroApp } from "./hero-app";
-import { Button, Eyebrow } from "./ui";
+import { Button } from "./ui";
 
 /* Hero — Figma "Hero" (16:321) in "Landing / Desktop v2". */
 export function Hero() {
@@ -26,18 +26,17 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-[400px] bg-gradient-to-b from-page/0 to-page" />
       </div>
 
-      <div className="relative flex flex-col items-center gap-7 px-6 pt-28 text-center">
-        <Eyebrow pill>Built for B2C founders</Eyebrow>
-        <h1 className="font-serif text-[56px] leading-[56px] tracking-[-0.02em] text-fg md:text-[88px] md:leading-[88px]">
+      <div className="relative flex flex-col items-center px-6 pt-16 text-center md:pt-24">
+        <h1 className="font-serif text-[44px] leading-[46px] tracking-[-0.02em] text-fg md:text-[68px] md:leading-[70px]">
           Your customers are out there.
           <br />
           We’ll find them.
         </h1>
-        <p className="max-w-[580px] text-[18px] leading-7 tracking-[-0.005em] text-fg-2">
+        <p className="mt-6 max-w-[580px] text-[18px] leading-[30px] tracking-[-0.005em] text-fg-2">
           Describe your business in a two-minute chat. GetOutflow maps the communities, creators and group admins who
           can put you in front of the people most likely to buy.
         </p>
-        <div className="flex flex-wrap justify-center gap-2.5">
+        <div className="mt-9 flex flex-wrap justify-center gap-2.5">
           <Button size="lg" href="/demo" arrow>
             Book a demo
           </Button>
@@ -45,12 +44,9 @@ export function Hero() {
             See how it works
           </Button>
         </div>
-        <p className="text-[14px] leading-5 text-fg-3">
-          No public signup. After your demo, we send you a one-time setup link.
-        </p>
       </div>
 
-      <div className="relative w-full max-w-[1222px] px-4 pt-14 md:pt-20 xl:px-0">
+      <div className="relative w-full max-w-[1222px] px-4 pt-12 md:pt-16 xl:px-0">
         <HeroApp />
       </div>
     </section>
