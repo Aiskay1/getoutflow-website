@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MobileMenu } from "./mobile-menu";
 import { Button, Logo } from "./ui";
 
 /* Navbar — Figma "Navbar" (4:113). Logo, centred links, Log in + Book a demo. */
@@ -31,9 +32,10 @@ export function Navbar() {
           <Button variant="ghost" href="/login" className="max-sm:hidden">
             Log in
           </Button>
-          <Button href="/demo" arrow>
+          <Button href="/demo" arrow className="max-sm:hidden">
             Book a demo
           </Button>
+          <MobileMenu links={links} />
         </div>
       </nav>
     </header>
