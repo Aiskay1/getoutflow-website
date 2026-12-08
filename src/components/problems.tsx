@@ -1,19 +1,34 @@
 "use client";
 
 import { useRef } from "react";
+import { siFacebook, siInstagram, siReddit, siTelegram, siTiktok, siX } from "simple-icons";
 import { PixelField } from "./pixel-field";
 import { SectionHeading } from "./ui";
 
-/* Platforms — Figma "Platforms" (16:545) / "Platform strip" (8:103). WhatsApp is not searched, so it is left out. */
+/* Platforms — Figma "Platforms" (16:545) / "Platform strip" (8:103). WhatsApp is not searched, so it is left out.
+   Grey brand icons only, no names (Simple Icons, CC0) loop slowly sideways; the list is doubled so the loop is seamless. */
+const platformLogos = [siTiktok, siInstagram, siFacebook, siTelegram, siReddit, siX];
+
 export function Platforms() {
   return (
-    <section aria-label="Platforms" className="flex flex-col items-center gap-5 border-line-strong px-6 py-14 max-sm:border-t">
-      <p className="text-[12px] leading-[18px] font-medium tracking-[0.08em] text-fg-3 uppercase">Finds your customers on</p>
-      <ul className="flex flex-wrap justify-center gap-x-14 gap-y-3 text-[20px] leading-7 font-medium tracking-[-0.01em] text-fg-2">
-        {["TikTok", "Instagram", "Facebook", "Telegram", "Reddit", "X"].map((p) => (
-          <li key={p}>{p}</li>
-        ))}
-      </ul>
+    <section aria-label="Platforms" className="flex flex-col items-center gap-6 border-line-strong py-14 max-sm:border-t">
+      <p className="px-6 text-[12px] leading-[18px] font-medium tracking-[0.08em] text-fg-3 uppercase">Finds your customers on</p>
+      <div className="w-full max-w-[1000px] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+        <ul className="logo-loop flex w-max">
+          {[...platformLogos, ...platformLogos].map((p, i) => (
+            <li
+              key={`${p.slug}-${i}`}
+              aria-hidden={i >= platformLogos.length || undefined}
+              title={p.title}
+              className="flex shrink-0 items-center px-8 text-fg-2 sm:px-12"
+            >
+              <svg viewBox="0 0 24 24" role="img" aria-label={p.title} className="size-8 fill-current">
+                <path d={p.path} />
+              </svg>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
