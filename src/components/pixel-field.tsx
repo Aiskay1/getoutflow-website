@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 
 /* Moving dithered pixel field — port of Coda's lightField() (coda-website/v2/hero.js) in GetOutflow's warm greys.
    Figma shows one frozen frame of it ("Pixel field" 24:654). Pixels lean to the left/right edges, fade downward,
@@ -109,4 +109,19 @@ export function PixelField({ avoid = [], edge = 0.5, gain = 0.8, top = 1, classN
   }, [avoid, edge, gain, top]);
 
   return <canvas ref={ref} aria-hidden className={`pointer-events-none [image-rendering:pixelated] ${className}`} />;
+}
+
+/* A section heading with the pixel field behind it (as in The problem). The field sits at the top
+   of the nearest positioned parent and keeps clear of the heading. */
+export function PixelHeading({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const heading = useRef<HTMLDivElement>(null);
+  const [avoid] = useState(() => [heading]);
+  return (
+    <>
+      <PixelField avoid={avoid} className="absolute top-0 left-1/2 h-[334px] w-full max-w-[1218px] -translate-x-1/2" />
+      <div ref={heading} className={`relative ${className}`}>
+        {children}
+      </div>
+    </>
+  );
 }

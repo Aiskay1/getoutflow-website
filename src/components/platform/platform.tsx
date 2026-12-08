@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { PixelHeading } from "../pixel-field";
 import { Eyebrow } from "../ui";
 import { StageFind } from "./stage-find";
 import { StageGrow } from "./stage-grow";
@@ -23,16 +24,27 @@ export function Platform() {
   // Phones: keep the active pill in view inside the sticky bar (scrolls the bar only, never the page).
   useEffect(() => {
     const ul = bar.current;
-    const pill = ul?.querySelector<HTMLElement>(`[data-stage-pill="${active}"]`);
+    const pill = ul?.querySelector<HTMLElement>(
+      `[data-stage-pill="${active}"]`,
+    );
     if (!ul || !pill) return;
-    ul.scrollTo({ left: pill.offsetLeft - (ul.clientWidth - pill.offsetWidth) / 2, behavior: "smooth" });
+    ul.scrollTo({
+      left: pill.offsetLeft - (ul.clientWidth - pill.offsetWidth) / 2,
+      behavior: "smooth",
+    });
   }, [active]);
 
   useEffect(() => {
-    const els = stages.map((s) => document.getElementById(s.id)).filter((e): e is HTMLElement => !!e);
+    const els = stages
+      .map((s) => document.getElementById(s.id))
+      .filter((e): e is HTMLElement => !!e);
     const io = new IntersectionObserver(
       (entries) => {
-        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+          )[0];
         if (hit) setActive(hit.target.id);
       },
       { rootMargin: "-40% 0px -55% 0px" },
@@ -42,17 +54,31 @@ export function Platform() {
   }, []);
 
   return (
-    <section aria-labelledby="platform-title" className="flex flex-col items-center gap-20 border-t border-line-strong pt-[120px]">
-      <div className="flex w-full max-w-[1220px] flex-col items-start gap-5 px-6 lg:pl-10">
-        <Eyebrow pill>Platform</Eyebrow>
-        <h2 id="platform-title" className="max-w-[780px] font-serif text-[32px] leading-[36px] tracking-[-0.015em] md:text-[40px] md:leading-[44px]">
-          Your growth team, in one workspace.{" "}
-          <em>It learns who buys, finds where they gather and drafts the pitch. You just send it.</em>
-        </h2>
+    <section
+      aria-labelledby="platform-title"
+      className="relative flex flex-col items-center gap-20 border-t border-line-strong pt-[120px]"
+    >
+      <div className="w-full max-w-[1220px] px-6 lg:pl-10">
+        <PixelHeading className="flex max-w-[780px] flex-col items-start gap-5">
+          <Eyebrow pill>Platform</Eyebrow>
+          <h2
+            id="platform-title"
+            className="max-w-[780px] font-serif text-[32px] leading-[36px] tracking-[-0.015em] md:text-[40px] md:leading-[44px]"
+          >
+            Your growth team, in one workspace.{" "}
+            <em>
+              It learns who buys, finds where they gather and drafts the pitch.
+              You just send it.
+            </em>
+          </h2>
+        </PixelHeading>
       </div>
 
       <div className="grid w-full max-w-[1220px] border-t border-line-strong lg:grid-cols-[280px_1fr]">
-        <nav aria-label="Platform stages" className="hidden border-r border-line-strong lg:block">
+        <nav
+          aria-label="Platform stages"
+          className="hidden border-r border-line-strong lg:block"
+        >
           <ul className="sticky top-[72px] flex flex-col gap-1 py-10 pr-8 pl-10">
             {stages.map((s) => {
               const on = s.id === active;
@@ -65,7 +91,9 @@ export function Platform() {
                       on ? "text-fg" : "text-fg-3 hover:text-fg-2"
                     }`}
                   >
-                    <span className={`h-[18px] w-0.5 bg-fg-brand transition-opacity ${on ? "opacity-100" : "opacity-0"}`} />
+                    <span
+                      className={`h-[18px] w-0.5 bg-fg-brand transition-opacity ${on ? "opacity-100" : "opacity-0"}`}
+                    />
                     {s.label}
                   </a>
                 </li>
@@ -79,7 +107,10 @@ export function Platform() {
             aria-label="Platform stages"
             className="sticky top-[65px] z-30 border-b border-line-strong bg-page/90 backdrop-blur-md sm:top-[72px] lg:hidden"
           >
-            <ul ref={bar} className="flex gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6">
+            <ul
+              ref={bar}
+              className="flex gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6"
+            >
               {stages.map((s) => {
                 const on = s.id === active;
                 return (

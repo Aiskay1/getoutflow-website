@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Minus, Plus } from "lucide-react";
 import ctaPhoto from "../../public/figma/cta/cta-photo.png";
+import { PixelHeading } from "./pixel-field";
 import { Button, SectionHeading } from "./ui";
 
 /* FAQ — Figma "FAQ" (16:572) / "FAQ item" (6:127). Native <details>: plus when closed, minus when open. */
@@ -26,9 +27,11 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="flex scroll-mt-[72px] flex-col items-center gap-14 border-t border-line-strong px-6 py-[120px]">
-      <SectionHeading id="faq-title" eyebrow="FAQ" title="Questions founders ask" italic="before booking a demo." />
-      <div className="w-full max-w-[800px]">
+    <section id="faq" aria-labelledby="faq-title" className="relative flex scroll-mt-[72px] flex-col items-center gap-14 border-t border-line-strong px-6 py-[120px]">
+      <PixelHeading>
+        <SectionHeading id="faq-title" eyebrow="FAQ" title="Questions founders ask" italic="before booking a demo." />
+      </PixelHeading>
+      <div className="relative w-full max-w-[800px]">
         {faqs.map(([q, a], i) => (
           <details key={q} open={i === 0} className="group border-b border-line">
             <summary className="flex cursor-pointer list-none items-center gap-6 py-6 [&::-webkit-details-marker]:hidden">

@@ -8,25 +8,28 @@ import { Platforms, Problems } from "@/components/problems";
 import { Facts, Why } from "@/components/why-facts";
 
 /* Landing page — Figma "Landing / Desktop v2" (file YVgLx0beBbyCIVnRXjqrjx, Website page).
-   Two hairline rails run at the 1220px content edges from the nav to the footer. */
+   Two hairline rails run at the 1220px content edges from below the hero and platform strip to the footer. */
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="relative overflow-x-clip">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-[1220px] -translate-x-1/2 border-x border-line-strong xl:block"
-        />
+      <main className="overflow-x-clip">
         <Hero />
         <Platforms />
-        <Problems />
-        <HowItWorks />
-        <Platform />
-        <Why />
-        <Facts />
-        <Faq />
-        <ClosingCta />
+        {/* The rails start below the hero and its platform strip */}
+        <div className="relative">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-[1220px] -translate-x-1/2 border-x border-line-strong xl:block"
+          />
+          <Problems />
+          <HowItWorks />
+          <Platform />
+          <Why />
+          <Facts />
+          <Faq />
+          <ClosingCta />
+        </div>
       </main>
       <Footer />
     </>

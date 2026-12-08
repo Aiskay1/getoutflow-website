@@ -58,7 +58,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line-strong">
-        <div className={`${inner} flex h-[220px] flex-wrap items-end justify-between gap-2 px-8 pb-6 text-[12px] leading-4 text-fg-3`}>
+        <div className={`${inner} flex flex-wrap items-center justify-between gap-2 px-8 py-6 text-[12px] leading-4 text-fg-3`}>
           <p>© 2026 GetOutflow. All rights reserved.</p>
           <p>Made for founders in Nigeria and beyond</p>
         </div>

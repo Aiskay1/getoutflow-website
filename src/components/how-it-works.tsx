@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { FitBox } from "./fit-box";
-import { PixelField } from "./pixel-field";
 import { Eyebrow, SectionHeading } from "./ui";
 
 /* How it works — Figma "How it works" (16:553): three joined Feature card cells, each with a 220px media mock. */
@@ -164,10 +163,8 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-title"
-      className="relative flex scroll-mt-[72px] flex-col items-center gap-16 border-t border-line-strong px-6 py-[120px] lg:px-0"
+      className="flex scroll-mt-[72px] flex-col items-center gap-16 border-t border-line-strong px-6 pt-[120px] lg:px-0"
     >
-      {/* Fills the band between the cards and the Platform section. */}
-      <PixelField edge={-1} gain={0.85} top={2.5} className="absolute bottom-0 left-1/2 h-[120px] w-full max-w-[1218px] -translate-x-1/2" />
       <SectionHeading
         id="how-title"
         eyebrow="How it works"
@@ -175,9 +172,9 @@ export function HowItWorks() {
         italic="to your first partner."
         body="Understand, find, reach. At every step you can see what to do next."
       />
-      <ol className="grid w-full max-w-[1220px] grid-cols-[minmax(0,1fr)] border-y border-line-strong lg:grid-cols-3">
+      <ol className="grid w-full max-w-[1220px] grid-cols-[minmax(0,1fr)] border-t border-line-strong lg:grid-cols-3">
         {steps.map((s) => (
-          <li key={s.eyebrow} className="flex min-w-0 flex-col border border-line-strong px-4 pt-4 pb-8">
+          <li key={s.eyebrow} className="flex min-w-0 flex-col border-x border-t border-line-strong px-4 pt-4 pb-8">
             <FitBox width={374} height={220} className="rounded-[14px] border-[0.5px] border-line bg-surface-inner">
               <div aria-hidden className="h-full">
                 {s.media}
