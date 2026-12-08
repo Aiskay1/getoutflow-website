@@ -1,7 +1,7 @@
 import { CountUp } from "./count-up";
 import { SectionHeading } from "./ui";
 
-/* Why GetOutflow — Figma "Why GetOutflow" (16:559): heading left, three joined reason cells right. */
+/* Why GetOutflow — Figma "Why GetOutflow" (16:559): heading centred, three joined reason cells in a row below. */
 const reasons = [
   [
     "Works where your customers really are",
@@ -19,27 +19,26 @@ const reasons = [
 
 export function Why() {
   return (
-    <section id="why" aria-labelledby="why-title" className="flex scroll-mt-[72px] justify-center border-t border-line-strong px-6 py-[120px] lg:px-0">
-      <div className="flex w-full max-w-[1220px] flex-col gap-12 lg:flex-row lg:items-start lg:gap-0">
-        <div className="flex-1 lg:pr-16 lg:pl-10">
-          <SectionHeading
-            id="why-title"
-            align="left"
-            eyebrow="Why GetOutflow"
-            title="Made for B2C startups"
-            italic="without a big ad budget."
-            body="Built for founders who need their first hundred customers, not a marketing team."
-          />
-        </div>
-        <ul className="flex w-full flex-col border-y border-l border-line-strong lg:w-[520px]">
-          {reasons.map(([title, body]) => (
-            <li key={title} className="flex flex-col gap-3 border border-line-strong px-8 pt-10 pb-8">
-              <h3 className="text-[20px] leading-7 font-medium tracking-[-0.01em]">{title}</h3>
-              <p className="text-[14px] leading-5 text-fg-2">{body}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section
+      id="why"
+      aria-labelledby="why-title"
+      className="flex scroll-mt-[72px] flex-col items-center gap-16 border-t border-line-strong px-6 py-[120px] lg:px-0"
+    >
+      <SectionHeading
+        id="why-title"
+        eyebrow="Why GetOutflow"
+        title="Made for B2C startups"
+        italic="without a big ad budget."
+        body="Built for founders who need their first hundred customers, not a marketing team."
+      />
+      <ul className="grid w-full max-w-[1220px] border-y border-line-strong md:grid-cols-3">
+        {reasons.map(([title, body]) => (
+          <li key={title} className="flex flex-col gap-3 border border-line-strong px-8 pt-10 pb-8">
+            <h3 className="text-[20px] leading-7 font-medium tracking-[-0.01em]">{title}</h3>
+            <p className="text-[14px] leading-5 text-fg-2">{body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

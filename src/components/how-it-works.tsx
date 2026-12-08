@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { FitBox } from "./fit-box";
+import { PixelField } from "./pixel-field";
 import { Eyebrow, SectionHeading } from "./ui";
 
 /* How it works — Figma "How it works" (16:553): three joined Feature card cells, each with a 220px media mock. */
@@ -163,8 +164,10 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-title"
-      className="flex scroll-mt-[72px] flex-col items-center gap-16 border-t border-line-strong px-6 py-[120px] lg:px-0"
+      className="relative flex scroll-mt-[72px] flex-col items-center gap-16 border-t border-line-strong px-6 py-[120px] lg:px-0"
     >
+      {/* Fills the band between the cards and the Platform section. */}
+      <PixelField edge={-1} gain={0.85} top={2.5} className="absolute bottom-0 left-1/2 h-[120px] w-full max-w-[1218px] -translate-x-1/2" />
       <SectionHeading
         id="how-title"
         eyebrow="How it works"

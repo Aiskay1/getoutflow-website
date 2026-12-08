@@ -51,7 +51,7 @@ export function Platform() {
         </h2>
       </div>
 
-      <div className="grid w-full max-w-[1220px] border-t border-line-strong lg:grid-cols-[280px_1fr]">
+      <div className="grid w-full max-w-[1220px] border-y border-line-strong lg:grid-cols-[280px_1fr]">
         <nav aria-label="Platform stages" className="hidden border-r border-line-strong lg:block">
           <ul className="sticky top-[72px] flex flex-col gap-1 py-10 pr-8 pl-10">
             {stages.map((s) => {
