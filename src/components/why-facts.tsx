@@ -22,7 +22,7 @@ export function Why() {
     <section
       id="why"
       aria-labelledby="why-title"
-      className="flex scroll-mt-[72px] flex-col items-center gap-16 border-t border-line-strong px-6 py-[120px] lg:px-0"
+      className="flex scroll-mt-[72px] flex-col items-center gap-16 border-t border-line-strong px-6 pt-[120px] lg:px-0"
     >
       <SectionHeading
         id="why-title"
@@ -31,9 +31,9 @@ export function Why() {
         italic="without a big ad budget."
         body="Built for founders who need their first hundred customers, not a marketing team."
       />
-      <ul className="grid w-full max-w-[1220px] border-y border-line-strong md:grid-cols-3">
+      <ul className="grid w-full max-w-[1220px] border-t border-line-strong md:grid-cols-3">
         {reasons.map(([title, body]) => (
-          <li key={title} className="flex flex-col gap-3 border border-line-strong px-8 pt-10 pb-8">
+          <li key={title} className="flex flex-col gap-3 border-x border-t border-line-strong px-8 pt-10 pb-8">
             <h3 className="text-[20px] leading-7 font-medium tracking-[-0.01em]">{title}</h3>
             <p className="text-[14px] leading-5 text-fg-2">{body}</p>
           </li>
@@ -56,7 +56,7 @@ export function Facts() {
     <section aria-label="GetOutflow in numbers" className="flex justify-center border-t border-line-strong px-6 py-[120px] lg:px-0">
       <dl className="grid w-full max-w-[1220px] grid-cols-2 gap-6 lg:grid-cols-4 lg:px-10">
         {facts.map(([n, label], i) => (
-          <div key={label} className="flex flex-col-reverse gap-2 border-t border-line-strong pt-6">
+          <div key={label} className="flex flex-col-reverse gap-2">
             <dt className="text-[14px] leading-5 text-fg-3">{label}</dt>
             <dd className="font-serif text-[48px] leading-[48px] tracking-[-0.02em] whitespace-nowrap md:text-[64px] md:leading-[64px]">
               <CountUp value={n} delay={i * 150} />

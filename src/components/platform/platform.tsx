@@ -42,7 +42,7 @@ export function Platform() {
   }, []);
 
   return (
-    <section aria-labelledby="platform-title" className="flex flex-col items-center gap-20 border-t border-line-strong pt-[120px] pb-[120px]">
+    <section aria-labelledby="platform-title" className="flex flex-col items-center gap-20 border-t border-line-strong pt-[120px]">
       <div className="flex w-full max-w-[1220px] flex-col items-start gap-5 px-6 lg:pl-10">
         <Eyebrow pill>Platform</Eyebrow>
         <h2 id="platform-title" className="max-w-[780px] font-serif text-[32px] leading-[36px] tracking-[-0.015em] md:text-[40px] md:leading-[44px]">
@@ -51,7 +51,7 @@ export function Platform() {
         </h2>
       </div>
 
-      <div className="grid w-full max-w-[1220px] border-y border-line-strong lg:grid-cols-[280px_1fr]">
+      <div className="grid w-full max-w-[1220px] border-t border-line-strong lg:grid-cols-[280px_1fr]">
         <nav aria-label="Platform stages" className="hidden border-r border-line-strong lg:block">
           <ul className="sticky top-[72px] flex flex-col gap-1 py-10 pr-8 pl-10">
             {stages.map((s) => {
