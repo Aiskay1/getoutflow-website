@@ -41,7 +41,6 @@ export function Eyebrow({ children, pill, className = "" }: { children: ReactNod
         pill ? "rounded-full border border-line-brand bg-surface-inner px-3 py-1.5" : ""
       } ${className}`}
     >
-      {pill && <span aria-hidden className="size-1.5 rounded-[1px] bg-fg-brand" />}
       {children}
     </div>
   );
@@ -87,7 +86,7 @@ export function SectionHeading({
   const center = align === "center";
   return (
     <div className={`flex max-w-[720px] flex-col gap-4 ${center ? "items-center text-center" : "items-start"} ${className}`}>
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      {eyebrow && <Eyebrow pill>{eyebrow}</Eyebrow>}
       <h2 id={id} className="font-serif text-[40px] leading-[42px] tracking-[-0.02em] text-fg md:text-[56px] md:leading-[58px]">
         {title}
         {italic && (

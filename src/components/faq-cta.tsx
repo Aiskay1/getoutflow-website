@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Minus, Plus } from "lucide-react";
 import ctaPhoto from "../../public/figma/cta/cta-photo.png";
 import { PixelHeading } from "./pixel-field";
-import { Button, SectionHeading } from "./ui";
+import { Button, Eyebrow, SectionHeading } from "./ui";
 
 /* FAQ — Figma "FAQ" (16:572) / "FAQ item" (6:127). Native <details>: plus when closed, minus when open. */
 const faqs = [
@@ -61,7 +61,7 @@ export function ClosingCta() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_42.86%_at_50%_42.86%,rgb(3_3_3/0)_45%,rgb(3_3_3/0.85)_100%)]" />
       </div>
       <div className="relative flex max-w-[720px] flex-col items-center gap-4 text-center">
-        <p className="text-[12px] leading-[18px] font-medium tracking-[0.08em] text-fg-brand uppercase">Get started</p>
+        <Eyebrow pill>Get started</Eyebrow>
         <h2 id="cta-title" className="font-serif text-[48px] leading-[50px] tracking-[-0.02em] md:text-[76px] md:leading-[76px]">
           Stop guessing where
           <br />
