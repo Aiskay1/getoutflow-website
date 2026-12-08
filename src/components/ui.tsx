@@ -14,19 +14,26 @@ type ButtonProps = {
 };
 
 const variants = {
-  primary: "bg-brand text-white hover:bg-brand-hover",
-  secondary: "bg-btn-secondary text-fg hover:bg-btn-secondary-hover",
+  primary: "bg-brand text-white",
+  secondary: "bg-btn-secondary text-fg",
   ghost: "text-fg hover:bg-btn-secondary",
+};
+
+/* Water fill: on hover a rolling wave rises from the bottom until the button is full. */
+const waves = {
+  primary: "bg-[#a8290b]",
+  secondary: "bg-[#34302e]",
 };
 
 export function Button({ variant = "primary", size = "md", arrow, href, children, className = "" }: ButtonProps) {
   return (
     <Link
       href={href}
-      className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-[12px] leading-[14px] font-semibold tracking-[0.04em] uppercase whitespace-nowrap transition-colors ${
+      className={`group/btn relative isolate inline-flex shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full text-[12px] leading-[14px] font-semibold tracking-[0.04em] uppercase whitespace-nowrap transition-colors ${
         size === "lg" ? "h-11 px-5" : "h-9 px-4"
       } ${variants[variant]} ${className}`}
     >
+      {variant !== "ghost" && <span aria-hidden className={`btn-wave ${waves[variant]}`} />}
       {children}
       {arrow && <ArrowRight aria-hidden className="size-4" strokeWidth={2} />}
     </Link>
